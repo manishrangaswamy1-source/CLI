@@ -31,14 +31,14 @@ def resolve_safe_path(workspace_root:Path,relative_path:str=".") -> Path:#functi
     if not candidate.is_relative_to(root):
         raise WorkspaceError(f"PAth escapes workspace root:{relative_path}")
     return candidate 
-def _truncate(text:str,limit:int = MAX_CHARS)->str:
+def _truncate(text:str,limit:int = MAX_CHARS)->str:#To cut down the values...extending the existing values...
     if len(text)<=limit:
         return text
     omitted = len(text)-text
     return f"{text[:limit]}\n\n....[truncated {omitted} chars to protect context window]"
 
 def list_files(workspace_root: Path, directory:str=".",max_depth:int=4) -> dict[str,Any]:
-    target=resolve_safe_path(workspace_root,directory)
+    target=resolve_safe_path(workspace_root,directory)#segegrate all the repository
     if not target.exists() or not target.is_dir():
         return{"error":f"Directory not found:{directory}"}
 
@@ -100,7 +100,7 @@ def read_files(
     }
 def search_code(
         workspace_root:Path,
-        query:str,
+        query:str,    #if you have brain you know why it is used
         directory:str=".",
         is_regex:bool=False,
 
@@ -157,7 +157,7 @@ def _run_git_sync(workspace_root:Path,subcommand:str,args:list[str])->dict[str,A
 
     try:proc=subprocess.run(
             cmd,
-            cwd=workspace_root.resolve(),
+            cwd=workspace_root.resolve(),#Current working directory
             capture_output=True,
             text=True,
             timeout=10,
